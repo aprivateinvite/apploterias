@@ -96,3 +96,30 @@ def salvar_historico_usuario(modalidade: str, data_geracao: str, combinacao: lis
     
     conn.commit()
     conn.close()
+
+
+def salvar_historico_usuario_lote(modalidade: str, data_geracao: str, resultados: list):
+    """Salva uma lista de combinações no histórico em uma única transação."""
+    if not resultados:
+        return
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    registros = [
+        (
+            data_geracao,
+            modalidade,
+            json.dumps(res['dezenas']),
+            json.dumps(res['trevos']) if res.get('trevos') else None,
+        )
+        for res in resultados
+    ]
+
+    cursor.executemany('''
+        INSERT INTO historico_usuario (data_geracao, modalidade, combinacao, trevos)
+        VALUES (?, ?, ?, ?)
+    ''', registros)
+
+    conn.commit()
+    conn.close()

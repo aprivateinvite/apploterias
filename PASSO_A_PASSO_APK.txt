@@ -1,0 +1,164 @@
+====================================================================
+PASSO A PASSO DETALHADO: GERAR APK PELO GITHUB E INSTALAR NO ANDROID
+====================================================================
+
+Este projeto ja esta conectado ao repositorio no GitHub e ja possui
+a automacao configurada no arquivo ".github/workflows/build.yml".
+Sempre que voce enviar uma atualizacao para a branch "main", o
+GitHub compila o APK automaticamente na nuvem.
+
+Abaixo estao todas as etapas em detalhes, do envio ate a instalacao.
+
+
+--------------------------------------------------------------------
+ETAPA 1: ENVIAR AS ALTERACOES PARA O GITHUB
+--------------------------------------------------------------------
+Voce pode fazer isso pelo Terminal (mais rapido) ou pelo navegador.
+
+>>> FORMA A: PELO TERMINAL (RECOMENDADO)
+
+1. Abra o PowerShell ou Prompt de Comando (CMD) no Windows.
+   (Dica: na pasta "C:\Users\User\Desktop\Loteria", clique na barra
+   de endereco do Explorador de Arquivos, digite "powershell" e
+   aperte Enter).
+
+2. Confira se voce esta na pasta certa e veja os arquivos alterados:
+     cd C:\Users\User\Desktop\Loteria
+     git status
+
+   Voce vera os arquivos modificados (ex: main.py, database.py).
+
+3. Adicione os arquivos para o envio:
+     git add .
+
+4. Crie um "commit" (registro da alteracao) com uma mensagem:
+     git commit -m "Aumenta limite para 500 combinacoes"
+
+5. Envie para o GitHub na branch "main":
+     git push origin main
+
+   Obs.: Se pedir login do GitHub na primeira vez, siga a janela
+   que abrir no navegador para autorizar o acesso.
+
+
+>>> FORMA B: PELO SITE DO GITHUB (SEM USAR COMANDOS GIT)
+
+1. Acesse o repositorio no navegador:
+     https://github.com/aprivateinvite/apploterias
+
+2. Faca login na sua conta do GitHub.
+
+3. Clique no botao "Add file" (Adicionar arquivo) -> "Upload files".
+
+4. Arraste os arquivos que voce alterou (por exemplo: "main.py" e
+   "database.py") para dentro da area de upload.
+   IMPORTANTE: nao suba a pasta "__pycache__" nem arquivos temporarios.
+
+5. Role para baixo, escreva uma descricao em "Commit changes"
+   (ex: "Aumenta limite para 500 combinacoes") e deixe marcada a
+   opcao "Commit directly to the main branch".
+
+6. Clique no botao verde "Commit changes".
+
+
+--------------------------------------------------------------------
+ETAPA 2: ACOMPANHAR A COMPILACAO NO GITHUB ACTIONS
+--------------------------------------------------------------------
+1. Ainda no site do GitHub, no seu repositorio, clique na aba
+   "Actions" (no menu superior, ao lado de "Pull requests").
+
+2. Se for a primeira vez que usa Actions neste repositorio e aparecer
+   uma mensagem pedindo para ativar, clique no botao verde:
+   "I understand my workflows, go ahead and enable them".
+
+3. Na lista a esquerda (ou no centro), voce vera o workflow chamado:
+   "Gerar APK Android"
+
+4. Assim que o envio (push/upload) for feito na Etapa 1, uma nova
+   execucao aparecera automaticamente no topo da lista com uma
+   bolinha amarela girando (significa "Em andamento").
+
+   (Dica: se quiser rodar manualmente sem alterar arquivos, clique
+   em "Gerar APK Android" no menu esquerdo -> botao "Run workflow"
+   -> selecione "main" -> clique no botao verde "Run workflow").
+
+5. Clique no nome da execucao em andamento e depois em "Compilar APK"
+   para acompanhar os passos em tempo real:
+   - Clonar repositorio
+   - Configurar Python
+   - Configurar Java 17
+   - Configurar Flutter
+   - Instalar Dependencias e Flet
+   - Construir APK (etapa mais demorada, leva cerca de 5 a 10 min)
+   - Disponibilizar APK para Download
+
+6. Aguarde ate todos os passos ficarem com o icone verde (concluido).
+   Se algum passo ficar vermelho (erro), clique nele para ver a
+   mensagem de erro.
+
+
+--------------------------------------------------------------------
+ETAPA 3: BAIXAR O ARQUIVO APK GERADO
+--------------------------------------------------------------------
+1. Quando o icone ficar verde, clique no titulo da execucao
+   (ou volte para a pagina resumo daquela execucao em "Actions").
+
+2. Role a pagina ate o final, na secao chamada "Artifacts".
+
+3. Voce vera o arquivo:
+     AppLoterias-APK
+
+4. Clique em "AppLoterias-APK" para fazer o download.
+   Ele sera baixado como um arquivo compactado (.zip), por exemplo:
+     AppLoterias-APK.zip
+
+5. No seu computador, va ate a pasta "Downloads", clique com o botao
+   direito em "AppLoterias-APK.zip" e escolha "Extrair tudo...".
+
+6. Dentro da pasta extraida, voce encontrara o arquivo ".apk"
+   (ex: app-release.apk).
+
+
+--------------------------------------------------------------------
+ETAPA 4: TRANSFERIR E INSTALAR NO CELULAR ANDROID
+--------------------------------------------------------------------
+1. Envie o arquivo ".apk" para o seu celular Android usando uma das
+   opcoes abaixo:
+   - Cabo USB: conecte o celular no PC e copie o ".apk" para a pasta
+     "Download" do celular.
+   - Nuvem/Mensageiro: envie o ".apk" para voce mesmo via WhatsApp,
+     Telegram, E-mail ou Google Drive e baixe no celular.
+
+2. No celular, abra o aplicativo de arquivos ("Meus Arquivos",
+   "Files" ou "Gerenciador de Arquivos") e va ate a pasta onde
+   salvou o ".apk".
+
+3. Toque no arquivo ".apk" para iniciar a instalacao.
+
+4. Se o Android exibir o aviso de seguranca:
+   "Por seguranca, seu smartphone nao tem permissao para instalar
+   apps desconhecidos desta fonte"
+   - Toque em "Configuracoes".
+   - Ative a chave "Permitir desta fonte".
+   - Toque na seta para voltar.
+
+5. Toque em "Instalar".
+   - Caso apareca um aviso do Google Play Protect por ser um app de
+     fora da Play Store, toque em "Mais detalhes" e depois em
+     "Instalar assim mesmo".
+
+6. Aguarde concluir e toque em "Abrir".
+   Pronto! O app ja estara instalado com a melhoria de 1 a 500
+   combinacoes.
+
+
+--------------------------------------------------------------------
+OBSERVACAO SOBRE ATUALIZACOES FUTURAS
+--------------------------------------------------------------------
+Sempre que voce modificar o app no futuro e quiser um novo APK:
+1. Repita a Etapa 1 (git add . / git commit / git push origin main).
+2. Aguarde a Etapa 2 (Actions ficar verde).
+3. Baixe e instale o novo APK (Etapas 3 e 4).
+   Obs.: se ja tiver o app instalado no celular, basta instalar o
+   novo APK por cima que ele atualiza mantendo seus dados.
+====================================================================

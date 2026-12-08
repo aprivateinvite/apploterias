@@ -2,7 +2,7 @@ import flet as ft
 import os
 import datetime
 import asyncio
-from database import init_db, salvar_historico_usuario
+from database import init_db, salvar_historico_usuario_lote
 from api_service import atualizar_dados
 from estatisticas import gerar_combinacoes, REGRAS
 
@@ -28,6 +28,9 @@ def main(page: ft.Page):
     COR_BOTAO_GERAR = "#00C853"
     COR_DEZENAS = "#FF9800"
     COR_TREVOS = "#4CAF50" # Verde para trevos
+
+    # Limite máximo de combinações por geração
+    MAX_COMBINACOES = 500
 
     # Variável de estado para resultados gerados na sessão
     resultados_sessao = []
@@ -85,7 +88,7 @@ def main(page: ft.Page):
     switch_quentes = ft.Switch(label="Usar números mais sorteados?", value=False)
     
     txt_quantidade = ft.TextField(
-        label="Quantidade de Combinações",
+        label=f"Quantidade de Combinações (1 a {MAX_COMBINACOES})",
         value="1",
         keyboard_type=ft.KeyboardType.NUMBER,
         width=float('inf')
@@ -129,8 +132,8 @@ def main(page: ft.Page):
         
         try:
             qtd = int(txt_quantidade.value)
-            if qtd < 1 or qtd > 10:
-                mostrar_snack("Digite uma quantidade entre 1 e 10.")
+            if qtd < 1 or qtd > MAX_COMBINACOES:
+                mostrar_snack(f"Digite uma quantidade entre 1 e {MAX_COMBINACOES}.")
                 return
         except ValueError:
             mostrar_snack("Quantidade inválida.")
@@ -152,12 +155,12 @@ def main(page: ft.Page):
             
             data_atual = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             
+            # Salva no banco de dados o histórico do usuário em lote
+            salvar_historico_usuario_lote(modalidade, data_atual, resultados)
+            
             for index, res in enumerate(resultados):
                 dezenas = res['dezenas']
                 trevos = res['trevos']
-                
-                # Salva no banco de dados o histórico do usuário
-                salvar_historico_usuario(modalidade, data_atual, dezenas, trevos)
                 
                 # Adiciona na sessão para exportação
                 resultados_sessao.append({
