@@ -271,7 +271,7 @@ def main(page: ft.Page):
         except Exception as ex:
             mostrar_snack(f"Erro ao exportar: {str(ex)}")
 
-    btn_gerar = ft.ElevatedButton(
+    btn_gerar = ft.Button(
         "🎲 Gerar Combinações",
         color=ft.Colors.WHITE,
         bgcolor=COR_BOTAO_GERAR,
@@ -280,7 +280,7 @@ def main(page: ft.Page):
         on_click=btn_gerar_click
     )
     
-    btn_exportar = ft.ElevatedButton(
+    btn_exportar = ft.Button(
         "💾 Exportar Resultados",
         color=ft.Colors.WHITE,
         bgcolor=ft.Colors.BLUE_700,
