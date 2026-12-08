@@ -209,7 +209,7 @@ def main(page: ft.Page):
                     ]),
                     padding=15,
                     border_radius=10,
-                    border=ft.Border.all(1, ft.Colors.WHITE24)
+                    border=ft.Border.all(1, ft.Colors.WHITE_24)
                 )
                 
                 container_resultados.controls.append(cartao)
@@ -299,7 +299,7 @@ def main(page: ft.Page):
         txt_quantidade,
         btn_gerar,
         btn_exportar,
-        ft.Divider(height=20, color=ft.Colors.WHITE24),
+        ft.Divider(height=20, color=ft.Colors.WHITE_24),
         container_resultados
     )
 
